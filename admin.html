@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ruji অ্যাডমিন</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#faf7f7;color:#1c1417}
+section{background:#fff;border:1px solid #e7dcdf;border-radius:12px;padding:16px;margin:12px 0}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #d6c7cb}
+input{width:100%;box-sizing:border-box;margin:5px 0}
+button{background:#E11D48;color:#fff;border:0;cursor:pointer;margin-top:6px}
+.item{border-top:1px solid #eee;padding:10px 0;overflow-wrap:anywhere}
+#msg{font-weight:600;min-height:1.4em}
+</style>
+</head>
+<body>
+<h1>Ruji অ্যাডমিন</h1>
+<p id="msg" role="status"></p>
+
+<section id="login">
+ <form id="lf">
+  <input id="le" type="email" placeholder="অ্যাডমিন ইমেইল" required autocomplete="username">
+  <input id="lp" type="password" placeholder="পাসওয়ার্ড" required autocomplete="current-password">
+  <button>ঢুকুন</button>
+ </form>
+</section>
+
+<div id="panel" hidden>
+ <button id="out">লগ আউট</button>
+ <section>
+  <h2>নতুন অ্যাকাউন্ট খুলুন</h2>
+  <form id="cf">
+   <input id="cn" placeholder="নাম" required minlength="2">
+   <input id="ci" placeholder="ইমেইল অথবা মোবাইল (01XXXXXXXXX)" required autocomplete="off">
+   <input id="cp" type="text" placeholder="অস্থায়ী পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" required minlength="8" autocomplete="off">
+   <button>অ্যাকাউন্ট তৈরি করুন</button>
+  </form>
+ </section>
+ <section>
+  <h2>রিপোর্ট</h2>
+  <button id="load">রিপোর্ট দেখুন</button>
+  <div id="list"></div>
+ </section>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,onAuthStateChanged,signOut,inMemoryPersistence,setPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,orderBy,limit}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyC8-2etuX_Pd7wmMY-P9El0omNu3R-Z6EM",authDomain:"ruji-65f33.firebaseapp.com",projectId:"ruji-65f33",appId:"1:1048988656486:web:42a738852930f4e07c1ea7"};
+const app=initializeApp(cfg,"admin"),auth=getAuth(app),db=getFirestore(app);
+// আলাদা সংযোগ: নতুন অ্যাকাউন্ট খুললেও অ্যাডমিন লগ আউট হবে না
+const maker=initializeApp(cfg,"maker"),mAuth=getAuth(maker),mDb=getFirestore(maker);
+
+const $=id=>document.getElementById(id);
+const say=t=>$("msg").textContent=t;
+
+$("lf").onsubmit=async e=>{
+ e.preventDefault();say("যাচাই হচ্ছে...");
+ try{await signInWithEmailAndPassword(auth,$("le").value.trim(),$("lp").value);$("lp").value=""}
+ catch(x){say("ঢোকা যায়নি: "+x.code)}
+};
+$("out").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+ let ok=false;
+ if(u){try{ok=(await getDoc(doc(db,"admins",u.uid))).exists()}catch(x){}}
+ $("panel").hidden=!ok;$("login").hidden=ok;$("list").textContent="";
+ if(ok)say("স্বাগতম, "+u.email);
+ else if(u){say("এই অ্যাকাউন্ট অ্যাডমিন নয়। UID: "+u.uid);await signOut(auth)}
+});
+
+$("cf").onsubmit=async e=>{
+ e.preventDefault();
+ const name=$("cn").value.trim(),pw=$("cp").value;
+ let id=$("ci").value.trim().toLowerCase();
+ const ph=id.replace(/[\s\-()]/g,"").replace(/^\+?88/,"");
+ if(/^01[3-9]\d{8}$/.test(ph))id="88"+ph+"@phone.ruji.app";
+ else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)){say("সঠিক ইমেইল বা মোবাইল নম্বর দিন");return}
+ const btn=e.submitter;btn.disabled=true;say("তৈরি হচ্ছে...");
+ try{
+  await setPersistence(mAuth,inMemoryPersistence);
+  const c=await createUserWithEmailAndPassword(mAuth,id,pw);
+  await updateProfile(c.user,{displayName:name});
+  await setDoc(doc(mDb,"users",c.user.uid),{name},{merge:true});
+  $("cf").reset();say("অ্যাকাউন্ট তৈরি হয়েছে: "+name);
+ }catch(x){say("তৈরি হয়নি: "+x.code)}
+ finally{await signOut(mAuth).catch(()=>{});btn.disabled=false}
+};
+
+const COL={post:"posts",comment:"comments",market:"market",story:"stories"};
+function button(text,fn){const b=document.createElement("button");b.textContent=text;b.onclick=fn;return b}
+
+$("load").onclick=async()=>{
+ say("লোড হচ্ছে...");
+ try{
+  const s=await getDocs(query(collection(db,"reports"),orderBy("t","desc"),limit(50)));
+  $("list").textContent="";
+  for(const r of s.docs){
+   const d=r.data(),box=document.createElement("div"),p=document.createElement("p"),col=COL[d.kind];
+   box.className="item";
+   let text="ধরন: "+d.kind+" | কারণ: "+(d.reason||"-")+" | আইডি: "+d.ref;
+   if(col){const t=await getDoc(doc(db,col,String(d.ref)));if(t.exists())text+=" | লেখা: "+(t.data().text||t.data().title||"(ছবি/ভিডিও)")}
+   p.textContent=text;box.append(p);
+   if(col)box.append(button("কনটেন্ট মুছুন",async()=>{
+    if(!confirm("কনটেন্টটি মুছে ফেলবেন?"))return;
+    try{await deleteDoc(doc(db,col,String(d.ref)));await deleteDoc(r.ref);box.remove();say("মুছে ফেলা হয়েছে")}catch(x){say("হয়নি: "+x.code)}
+   }));
+   box.append(" ",button("রিপোর্ট বাতিল",async()=>{try{await deleteDoc(r.ref);box.remove()}catch(x){say("হয়নি: "+x.code)}}));
+   $("list").append(box);
+  }
+  say(s.size?s.size+"টি রিপোর্ট":"কোনো রিপোর্ট নেই");
+ }catch(x){say("লোড হয়নি: "+x.code)}
+};
+</script>
+</body>
+</html>
