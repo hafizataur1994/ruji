@@ -11,6 +11,14 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ruji</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruji">
+<meta property="og:title" content="Ruji – সবার বাংলা সোশ্যাল নেটওয়ার্ক">
+<meta property="og:description" content="বন্ধুদের সাথে পোস্ট, ছবি ও মেসেজ, সম্পূর্ণ বিনামূল্যে।">
+<meta name="twitter:card" content="summary">
+<!-- ছবি দেখাতে: নিচের লাইনে আপনার আসল ওয়েব ঠিকানা বসান এবং দুই পাশের কমেন্ট চিহ্ন তুলে দিন
+<meta property="og:image" content="https://YOUR-DOMAIN/icon-192.png">
+-->
 <meta name="description" content="রুজি – সবার বাংলা সোশ্যাল নেটওয়ার্ক। Ruji: বন্ধুদের সাথে পোস্ট, ছবি, মেসেজ ও আরও অনেক কিছু, সম্পূর্ণ বিনামূল্যে।">
 <meta name="keywords" content="রুজি, রুজি অ্যাপ, বাংলা সোশ্যাল নেটওয়ার্ক, Ruji, Ruji app, Bangla social network">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -943,7 +951,14 @@ Firebase-এ ইমেইল সাইন-ইন চালু করা হয�
 ~-কে বন্ধু তালিকা থেকে সরাবেন?|~: Remove from your friends list?|~: Remove from your friends list?|~: Remove from your friends list?
 ~-কে ব্লক করবেন? তাঁর পোস্ট ও মেসেজ আপনি আর দেখবেন না।|~: Block this person? You will no longer see their posts or messages.|~: Block this person? You will no longer see their posts or messages.|~: Block this person? You will no longer see their posts or messages.
 👥 ফলো মোড|👥 Follow mode|👥 Follow mode|👥 Follow mode
-🔒 ছবি লক করা|🔒 Photo locked|🔒 Photo locked|🔒 Photo locked`;
+🔒 ছবি লক করা|🔒 Photo locked|🔒 Photo locked|🔒 Photo locked
+📨 বন্ধুদের আমন্ত্রণ জানান|📨 Invite friends|📨 दोस्तों को बुलाएँ|📨 ادعُ أصدقاءك
+রুজিতে আমার সাথে যোগ দিন। একদম ফ্রি।|Join me on Ruji. It is free.|Ruji पर मेरे साथ जुड़ें। बिल्कुल मुफ़्त।|انضم إليّ على Ruji. مجانًا.
+লিংক কপি হয়েছে|Link copied|लिंक कॉपी हो गया|تم نسخ الرابط
+শুধু সবার জন্য দেওয়া পোস্ট শেয়ার করা যায়|Only public posts can be shared|केवल सार्वजनिक पोस्ट शेयर हो सकती हैं|يمكن مشاركة المنشورات العامة فقط
+শেয়ার করা পোস্টটি দেখতে ঢুকুন বা ফ্রি অ্যাকাউন্ট খুলুন|Log in or sign up free to see the shared post|शेयर की गई पोस्ट देखने के लिए लॉग इन करें|سجّل الدخول لرؤية المنشور
+← হোমে যান|← Go home|← होम पर जाएँ|← الرئيسية
+পোস্টটি পাওয়া যায়নি|Post not found|पोस्ट नहीं मिली|المنشور غير موجود`;
 RWS.split("\n").forEach(function(r){var c=r.split("|");if(c.length<4)return;DX.en[c[0]]=c[1];DX.hi[c[0]]=c[2];DX.ar[c[0]]=c[3]});
 function RX(k){return RXC[k]||(RXC[k]=new RegExp("^"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace("#","(\\S+)")+"$"))}
 function TR(s){if(LANG==="bn"||!s)return s;var d=DX[LANG];if(!d)return s;s=String(s);var k=s.trim();if(!k||!/[\u0980-\u09FF]/.test(k))return s;if(d[k]!==undefined)return s.replace(k,function(){return d[k]});var t2=k.replace(/[?!।.:…]+$/,"");if(t2&&t2!==k&&d[t2]!==undefined){var tl=k.slice(t2.length).replace(/।/g,".");return s.replace(k,function(){return d[t2]+tl})}
@@ -1023,18 +1038,24 @@ function pickLang(l,b,o){LSET=true;if(l==="bn"||DX[l]){if(o)o.remove();setLang(l
 function fillLg(o,q){q=(q||"").toLowerCase();var l=o.querySelector("#lgl");l.innerHTML=Object.keys(LANGS).filter(function(k){return k!=="bn"&&k!=="en"&&(!q||LANGS[k].toLowerCase().indexOf(q)>-1||k.toLowerCase().indexOf(q)>-1)}).map(function(k){return'<button type="button" data-lg="'+k+'" style="padding:12px;font-size:17px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)">'+LANGS[k]+(DX[k]?'':' <small style="color:var(--mute)">· auto</small>')+'</button>'}).join("")}
 function vurl(p){return /^https:\/\//.test(p.vurl||"")?p.vurl:VM[p.id]}
 
+var LINK="",LPD=null,LPS=0,FEED=[];
+try{var lq=new URLSearchParams(location.search).get("p")||"";if(/^[A-Za-z0-9_-]{1,64}$/.test(lq))LINK=lq}catch(e){}
+function withLink(l){return LPD&&!l.some(function(p){return p.id===LPD.id})?l.concat([LPD]):l}
+function siteUrl(){return location.origin+location.pathname}
+function copyLink(u){var no=function(){prompt("লিংকটি কপি করুন",u)};try{navigator.clipboard.writeText(u).then(function(){toast("লিংক কপি হয়েছে")},no)}catch(e){no()}}
+function shareLink(u,text){if(navigator.share){navigator.share({title:"Ruji",text:text,url:u}).catch(function(e){if(!e||e.name!=="AbortError")copyLink(u)})}else copyLink(u)}
 function ago(t){var m=Math.floor((Date.now()-t)/M);if(m<1)return"এইমাত্র";if(m<60)return bn(m)+" মিনিট আগে";var h=Math.floor(m/60);if(h<24)return bn(h)+" ঘণ্টা আগে";return bn(Math.floor(h/24))+" দিন আগে"}
 function toast(m){var t=document.getElementById("toast");t.textContent=TR(m);t.className="show";clearTimeout(toast.k);toast.k=setTimeout(function(){t.className=""},2200)}
  
 function render(){
  nb();navMe();hmShow();if(tab!=="me"&&tab!=="u")leaveProf();if(dwOpen){if(S.me&&S.uid&&S.verified&&!S.needPw)dwDraw();else setMenu(false)}var nv=document.getElementById("nav");nv.style.display=S.me&&S.verified&&!S.needPw?"":"none";var lw=document.getElementById("lgw");if(lw)lw.style.display=S.me&&S.verified&&!S.needPw?"none":"";Array.prototype.forEach.call(nv.querySelectorAll("[data-t]"),function(b){b.className=b.dataset.t===tab?"on":""});var app=document.getElementById("app"),meEl=document.getElementById("me");
  if(S.me&&!S.verified){meEl.innerHTML="";verify(app);return}
- if(!S.uid){meEl.innerHTML="";app.innerHTML=PHONE_ON?authView():emailView();if(PHONE_ON)bindAuth();else bindEmail();return}if(!S.me||S.needPw){meEl.innerHTML="";app.innerHTML=nameView();bindName();return}
+ if(!S.uid){meEl.innerHTML="";app.innerHTML=(LINK?'<div class="box">শেয়ার করা পোস্টটি দেখতে ঢুকুন বা ফ্রি অ্যাকাউন্ট খুলুন</div>':'')+(PHONE_ON?authView():emailView());if(PHONE_ON)bindAuth();else bindEmail();return}if(!S.me||S.needPw){meEl.innerHTML="";app.innerHTML=nameView();bindName();return}
  meEl.innerHTML='<button class="ic" data-n="add" aria-label="নতুন পোস্ট">'+ic('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>')+'</button><button class="ic" data-n="search" aria-label="খুঁজুন">'+ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')+'</button><button class="ic" data-n="msg" aria-label="মেসেজ">'+ic('<path d="M12 3C6.9 3 3 6.8 3 11.5c0 2.6 1.2 4.9 3.1 6.4V21l3-1.7c.9.2 1.9.4 2.9.4 5.1 0 9-3.800 9-8.200S17.100 3 12 3z"/><path d="M7.500 13.500l3.200-3.400 2.400 2 3.400-3.600" stroke-width="1.800"/>')+msgDot()+'</button>';
  if(tab==="dash"){app.innerHTML=dashView();return}if(tab==="friends"){app.innerHTML=frView();return}if(tab==="notif"){app.innerHTML=ntView();return}if(tab==="market"){app.innerHTML=mkView();bindMk();return}if(tab==="msg"){app.innerHTML=chView();return}
- var h=(tab==="me"?profCard2()+saverBar():tab==="u"?userCard():"")+(tab==="reel"?"":upg())+(tab==="saved"||tab==="u"||(tab==="reel"&&!cmpOpen)?'':!cmpOpen?cmpBar():cmpFull())+(tab==="home"?storyBar():"")+searchBar()+peopleRes();
- var rst=tab==="home"&&!sq?rlStrip():"";  var ps=S.posts.filter(function(p){return !hid[p.id]&&!isBl(p.uid)&&!(tab==="home"&&!sq&&p.kind==="reel")&&(tab==="reel"?p.kind==="reel":tab==="me"?(p.uid===S.uid):tab==="u"?(p.uid===pu):tab==="saved"?!!(S.sv&&S.sv[p.id]):true)&&(!sq||(p.author+" "+p.text).indexOf(sq)>-1)}).sort(function(a,b){return b.t-a.t});
- if(!ps.length&&!rst)h+='<div class="empty">'+(tab==="saved"?"এখনো কিছু সংরক্ষণ করা হয়নি।":tab==="u"?"এখনো কোনো পোস্ট নেই।":tab==="reel"?"এখনো কোনো রিল নেই। ওপরের + চেপে প্রথম রিলটি আপনিই দিন।":"এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি আপনিই করুন।")+'</div>';
+ var h=(tab==="me"?profCard2()+saverBar():tab==="u"?userCard():"")+(tab==="reel"?"":upg())+(tab==="post"?'<div class="box"><button type="button" data-home="1">← হোমে যান</button></div>':'')+(tab==="post"||tab==="saved"||tab==="u"||(tab==="reel"&&!cmpOpen)?'':!cmpOpen?cmpBar():cmpFull())+(tab==="home"?storyBar():"")+searchBar()+peopleRes();
+ var rst=tab==="home"&&!sq?rlStrip():"";  var ps=S.posts.filter(function(p){return !hid[p.id]&&!isBl(p.uid)&&!(tab==="home"&&!sq&&p.kind==="reel")&&(tab==="reel"?p.kind==="reel":tab==="me"?(p.uid===S.uid):tab==="u"?(p.uid===pu):tab==="saved"?!!(S.sv&&S.sv[p.id]):tab==="post"?p.id===LINK:true)&&(!sq||(p.author+" "+p.text).indexOf(sq)>-1)}).sort(function(a,b){return b.t-a.t});
+ if(!ps.length&&!rst)h+='<div class="empty">'+(tab==="post"?(LPS===0?"লোড হচ্ছে...":"পোস্টটি পাওয়া যায়নি"):tab==="saved"?"এখনো কিছু সংরক্ষণ করা হয়নি।":tab==="u"?"এখনো কোনো পোস্ট নেই।":tab==="reel"?"এখনো কোনো রিল নেই। ওপরের + চেপে প্রথম রিলটি আপনিই দিন।":"এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি আপনিই করুন।")+'</div>';
  ps.forEach(function(p,ix){
   var liked=p.likes.indexOf(S.uid)>-1;if(p.kind==="reel"){h+=reelCard(p,liked);return}
   h+='<article class="box post" data-id="'+p.id+'">'+postHd(p)
@@ -1054,9 +1075,8 @@ function render(){
  pv();cxDraw();chk();aiDraw();
 }
 var vs={step:1,phone:'',code:''};
-function bd(n){if(n!==S.me||!S.verified||!S.pv)return'';var l=S.level||1;return' <span class="vb v'+l+'" title="'+['','ফোন যাচাই','ফোন ও সেলফি যাচাই','ফোন, সেলফি ও এনআইডি যাচাই'][l]+'">'+['','✓','✓✓','★'][l]+'</span>'}
+function bd(n){if(n!==S.me||!S.verified||!S.pv)return'';return' <span class="vb v1" title="ফোন যাচাই">✓</span>'}
 function upg(){return''}
-function upgOld(){var l=S.level||1;if(l>=3)return'';var nx=l===1?'সেলফি দিয়ে ✓✓ ব্যাজ নিন':'এনআইডি দিয়ে ★ ব্যাজ নিন';return'<div class="box"><b>ব্যাজ বাড়ান</b><p style="color:var(--mute);margin:4px 0 10px">✓ ফোন · ✓✓ ফোন ও সেলফি · ★ ফোন, সেলফি ও এনআইডি</p><button type="button" class="pri" data-up="1">'+nx+'</button><input type="file" id="upf" accept="image/*" hidden><p style="color:var(--mute);font-size:14px;margin:10px 0 0">প্রোটোটাইপ: ছবি কোথাও পাঠানো বা সেভ হয় না।</p></div>'}
 function en(s){return s.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
 function verify(app){
  if(vs.step===1){
@@ -1123,7 +1143,7 @@ function fitClips(){var L=document.querySelectorAll("p.clp:not([data-ok])");Arra
 function cnt(p){if(!p.likes.length&&!p.comments.length)return'';return'<div class="cnt"><span>'+(p.likes.length?'♥ '+bn(p.likes.length):'')+'</span><span>'+(p.comments.length?bn(p.comments.length)+' টি মন্তব্য':'')+'</span></div>'}
 function searchBar(){return sopen?'<div class="box row"><input type="text" id="sq" placeholder="পোস্ট বা নাম খুঁজুন" aria-label="খুঁজুন" value="'+esc(sq)+'"><button class="pri" data-s="1">খুঁজুন</button></div>':''}
 function profCard(){var l=S.level||1,pf=S.pf||{},big=pf.img?'<div class="av" style="width:72px;height:72px;margin:auto;background:url(\''+pf.img+'\') center/cover"></div>':'<div class="av" style="width:72px;height:72px;font-size:28px;margin:auto;background:'+col(S.me)+'">'+esc(Array.from(S.me)[0])+'</div>';
- return'<div class="box" style="text-align:center">'+big+'<h2 style="margin:8px 0 2px">'+esc(S.me)+bd(S.me)+'</h2><div style="color:var(--mute)">'+(S.pv?['','ফোন যাচাই করা','ফোন ও সেলফি যাচাই করা','ফোন, সেলফি ও এনআইডি যাচাই করা'][l]:'ফ্রি অ্যাকাউন্ট (ফোন যাচাই হয়নি)')+'</div>'
+ return'<div class="box" style="text-align:center">'+big+'<h2 style="margin:8px 0 2px">'+esc(S.me)+bd(S.me)+'</h2><div style="color:var(--mute)">'+(S.pv?'ফোন যাচাই করা':'ফ্রি অ্যাকাউন্ট (ফোন যাচাই হয়নি)')+'</div>'
  +(pfEdit?'<textarea id="bio" maxlength="120" placeholder="নিজের সম্পর্কে ছোট করে লিখুন" aria-label="পরিচিতি" style="margin-top:10px;min-height:64px">'+esc(pf.bio||"")+'</textarea><div class="row" style="justify-content:center;margin-top:8px"><button class="pri" data-pf="save">সেভ</button><button data-pf="cancel">বাতিল</button></div>':(pf.bio?'<p style="margin:10px 0 0;overflow-wrap:anywhere">'+esc(pf.bio)+'</p>':'')+'<div class="row" style="justify-content:center;margin-top:10px;flex-wrap:wrap"><button data-pf="photo" style="border:1px solid var(--line)">ছবি বদলান</button><button data-pf="lock" style="border:1px solid var(--line)">'+(pf.lock?"🔓 ছবি খুলে দিন":"🔒 ছবি লক করুন")+'</button><button data-pf="bio" style="border:1px solid var(--line)">'+(pf.bio?'পরিচিতি বদলান':'পরিচিতি লিখুন')+'</button></div>')
  +'<input type="file" id="pff" accept="image/*" hidden></div>'+blkBox()+'<div class="box"><button data-lo="1" style="border:1px solid var(--line)">বের হোন</button></div>'}
 function pimg(p){if(S.saver&&!rv[p.id])return'<button class="phold" data-a="show">ছবি দেখুন</button>';return'<img class="pimg" data-zoom alt="" loading="lazy" decoding="async" src="'+p.img+'">'}
@@ -1278,11 +1298,10 @@ document.getElementById("app").addEventListener("click",function(e){
  else if(a==="csave"){var ei2=art.querySelector("[data-ei]"),v2=ei2?ei2.value.trim():"";if(!v2){toast("মন্তব্য খালি রাখা যাবে না");return}FB.cedit(b.dataset.cid,v2).then(function(){delete ced[b.dataset.cid];render();toast("মন্তব্য এডিট হয়েছে")}).catch(function(x){fail(x,"comments")})}
  else if(a==="ccancel"){delete ced[b.dataset.cid];render()}
  else if(a==="send"){var inp=art.querySelector("[data-in]"),v=inp.value.trim();if(!v)return;inp.value="";FB.comment(p.id,{uid:S.uid,a:S.me,text:v,t:Date.now()}).then(function(){FB.notify(p.uid,"comment",p.id)}).catch(function(x){inp.value=v;fail(x,"comments")})}
- else if(a==="sh"){p.sh=(p.sh||0)+1;save();render();var t=(p.text||"").slice(0,120);try{navigator.clipboard.writeText(p.author+": "+t).then(function(){toast("কপি হয়েছে")},function(){toast("কপি করা যায়নি")})}catch(x){toast("কপি করা যায়নি")}}
+ else if(a==="sh"){if(p.priv&&p.priv!=="pub"){toast("শুধু সবার জন্য দেওয়া পোস্ট শেয়ার করা যায়");return}p.sh=(p.sh||0)+1;save();render();shareLink(siteUrl()+"?p="+encodeURIComponent(p.id),(p.author+": "+(p.text||"")).slice(0,120))}
 });
 document.getElementById("app").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches("[data-in]")){e.target.closest("article").querySelector('[data-a="send"]').click()}});
-document.getElementById("app").addEventListener("click",function(e){if(e.target.closest("[data-up]"))document.getElementById("upf").click();if(e.target.closest("[data-sv]")){S.saver=!S.saver;rv={};save();render();toast(S.saver?"ডেটা সেভার চালু":"ডেটা সেভার বন্ধ")}var m=e.target.closest("[data-md]");if(m){mode=m.dataset.md;CX=cxNew();draftOrig="";fIdx=0;draftImg="";draftVid="";cmpOpen=true;render();var t=document.getElementById("tx");if(t)t.focus()}var st=e.target.closest("[data-st]");if(st)viewSt(st.dataset.st)});
-document.getElementById("app").addEventListener("change",function(e){if(e.target.id!=="upf"||!e.target.files[0])return;e.target.value="";toast("যাচাই হচ্ছে...");setTimeout(function(){S.level=Math.min(3,(S.level||1)+1);save();render();toast(S.level===2?"সেলফি যাচাই হয়েছে":"এনআইডি যাচাই হয়েছে")},900)});
+document.getElementById("app").addEventListener("click",function(e){if(e.target.closest("[data-home]")){tab="home";render();scrollTo(0,0)}if(e.target.closest("[data-sv]")){S.saver=!S.saver;rv={};save();render();toast(S.saver?"ডেটা সেভার চালু":"ডেটা সেভার বন্ধ")}var m=e.target.closest("[data-md]");if(m){mode=m.dataset.md;CX=cxNew();draftOrig="";fIdx=0;draftImg="";draftVid="";cmpOpen=true;render();var t=document.getElementById("tx");if(t)t.focus()}var st=e.target.closest("[data-st]");if(st)viewSt(st.dataset.st)});
 var lastTab="home";
 document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;var t=b.dataset.t;if(t==="me"){toggleProf();return}setMenu(false);if(t==="home"||t==="reel"||t==="me"||t==="friends"||t==="notif"||t==="market"){if(t===tab){if(t==="home"&&!chat){scrollTo({top:0,behavior:"smooth"});return}tab=(t!=="home"&&lastTab&&lastTab!==t)?lastTab:"home"}else{lastTab=tab;tab=t}chat="";render();scrollTo(0,0)}else toast("এটি শীঘ্রই আসছে")});
 document.getElementById("me").addEventListener("click",function(e){var b=e.target.closest("[data-n]");if(!b)return;var n=b.dataset.n;if(n==="add"){addMenu()}else if(n==="search"){sopen=!sopen;if(!sopen)sq="";tab="home";render();var q=document.getElementById("sq");if(q)q.focus()}else{if(tab==="msg"){tab=(lastTab&&lastTab!=="msg")?lastTab:"home"}else{lastTab=tab;tab="msg"}chat="";render();scrollTo(0,0)}});
@@ -1331,6 +1350,7 @@ function dwHtml(){
  h+='</div><button type="button" class="dwmore" data-x="more">'+(dwx.more?"কম দেখুন":"আরও দেখুন")+'</button>';
  h+=dwFold("help",DI.help,"সাহায্য ও সহায়তা",'<p>রুজিতে অ্যাকাউন্ট খোলা সম্পূর্ণ ফ্রি।</p><p>কোনো পোস্টে সমস্যা থাকলে পোস্টের ⋯ চেপে রিপোর্ট বা ব্লক করুন।</p><p>প্রোফাইলে গিয়ে ছবি বদলাতে ও ছবি লক করতে পারবেন।</p>');
  h+=dwFold("set",DI.gear,"সেটিংস ও গোপনীয়তা",dwSetBtn("theme","থিম",tv==="dark"?"ডার্ক":tv==="light"?"লাইট":"ফোন অনুযায়ী")+dwSetBtn("saver","ডেটা সেভার",S.saver?"চালু":"বন্ধ")+(innerWidth>=900?dwSetBtn("wide","স্ক্রিন",wd()==="1"?"বড়":"ছোট"):"")+dwSetBtn("lang","ভাষা",LANGS[LANG])+dwSetBtn("fm","ফলো মোড",(S.users[S.uid]&&S.users[S.uid].fm)?"চালু":"বন্ধ")+dwSetBtn("prof","প্রোফাইল সম্পাদনা","খুলুন")+(bl?dwSetBtn("prof","ব্লক করা ব্যবহারকারী",bn(bl)+" জন"):""));
+ h+='<button type="button" class="dwmore" data-inv="1">📨 বন্ধুদের আমন্ত্রণ জানান</button>';
  h+='<button type="button" class="dwout" data-lo2="1">বের হোন</button>';
  return h}
 function dwDraw(){var w=document.getElementById("dw");if(!w)return;var p=w.querySelector(".dwd"),y=p.scrollTop;p.innerHTML=(S.me&&S.uid)?dwHtml():"";p.scrollTop=y}
@@ -1349,6 +1369,7 @@ document.getElementById("dw").addEventListener("click",function(e){var t=e.targe
   else if(k==="fm"){var cur=!!(S.users[S.uid]&&S.users[S.uid].fm),nx=!cur;FB.setFm(nx).then(function(){S.users[S.uid]=S.users[S.uid]||{};S.users[S.uid].fm=nx;dwDraw();render();toast(nx?"ফলো চালু: এখন সবাই আপনাকে ফলো করতে পারবে":"ফলো বন্ধ")}).catch(function(x){fail(x,"users")})}
   else if(k==="lang"){setMenu(false);langGate()}else if(k==="prof"){setMenu(false);setTimeout(function(){if(tab!=="me")goProf(true)},80)}
   return}
+ if(t.closest("[data-inv]")){shareLink(siteUrl(),"রুজিতে আমার সাথে যোগ দিন। একদম ফ্রি।");return}
  if(t.closest("[data-lo2]")){setMenu(false);FB.logout()}});
 document.addEventListener("click",function(e){if(e.target.closest("[data-menu]"))setMenu(!dwOpen);else if(e.target.closest("[data-prof]"))toggleProf()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dwOpen)setMenu(false)});
@@ -1381,7 +1402,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-pu]"
 function goProf(on){if(on&&tab!=="me"){prevTab=tab;tab="me";chat="";loadCover();if(!pfHist){try{history.pushState({pf:1},"");pfHist=true}catch(x){}}render();scrollTo(0,0)}else if(!on&&tab==="me"){tab=(prevTab&&prevTab!=="me")?prevTab:"home";chat="";render();scrollTo(0,0)}}
 function leaveProf(){if(pfHist){pfHist=false;skipN++;try{history.back()}catch(x){skipN--}}}
 function toggleProf(){if(dwOpen){setMenu(false);setTimeout(function(){goProf(tab!=="me")},80)}else goProf(tab!=="me")}
-var TT={friends:"বন্ধু",notif:"বিজ্ঞপ্তি",market:"বাজার",reel:"রিল",msg:"মেসেজ",saved:"সংরক্ষিত পোস্ট",dash:"ক্রিয়েটর ড্যাশবোর্ড"};
+var TT={post:"পোস্ট",friends:"বন্ধু",notif:"বিজ্ঞপ্তি",market:"বাজার",reel:"রিল",msg:"মেসেজ",saved:"সংরক্ষিত পোস্ট",dash:"ক্রিয়েটর ড্যাশবোর্ড"};
 function hmShow(){var ok=!!(S.me&&S.uid&&S.verified&&!S.needPw),e=document.getElementById("hm"),t=document.getElementById("ttl"),lg=document.querySelector("header .logo");if(e)e.style.display=ok?"":"none";var ti=ok?((tab==="msg"&&chat)?nm(chat):(TT[tab]||"")):"";if(t){t.textContent=ti;t.style.display=ti?"":"none"}if(lg)lg.style.display=ti?"none":"";document.body.classList.toggle("pf",ok&&tab==="me")}
 function dashView(){var mine=S.posts.filter(function(p){return p.uid===S.uid}),lk=0,cm=0;mine.forEach(function(p){lk+=p.likes.length;cm+=p.comments.length});
  var rl=mine.filter(function(p){return p.kind==="reel"}).length,st=S.stories.filter(function(s){return s.uid===S.uid}).length,fr=who("friend").length;
@@ -1391,7 +1412,7 @@ function dashView(){var mine=S.posts.filter(function(p){return p.uid===S.uid}),l
  +(top.length?'<h3 style="margin:16px 0 8px">সবচেয়ে জনপ্রিয় পোস্ট</h3>'+top.map(function(p){return'<div class="box"><div style="overflow-wrap:anywhere">'+esc((p.text||(p.img?"ছবির পোস্ট":"ভিডিও")).slice(0,100))+'</div><small style="color:var(--mute)">♥ '+bn(p.likes.length)+' · '+bn(p.comments.length)+' মন্তব্য · '+ago(p.t)+'</small></div>'}).join(""):'<p class="note">পোস্টে পছন্দ পেলে সবচেয়ে জনপ্রিয় পোস্ট এখানে দেখা যাবে।</p>')}
 function profCard2(){var l=S.level||1,pf=S.pf||{},fr=who("friend"),u=S.users[S.uid]||{},mine=S.posts.filter(function(p){return p.uid===S.uid}).length;
  var big=pf.img?'<div class="pav" style="background:url(\''+pf.img+'\') center/cover"></div>':'<div class="pav" style="background:'+col(S.me)+'">'+esc(Array.from(S.me)[0]||"?")+'</div>';
- var lv=S.pv?['','ফোন যাচাই করা','ফোন ও সেলফি যাচাই করা','ফোন, সেলফি ও এনআইডি যাচাই করা'][l]:'ফ্রি অ্যাকাউন্ট (ফোন যাচাই হয়নি)';
+ var lv=S.pv?'ফোন যাচাই করা':'ফ্রি অ্যাকাউন্ট (ফোন যাচাই হয়নি)';
  var no='<span style="color:var(--mute)">যোগ করা হয়নি</span>';
  var top=pfEdit?'<textarea id="bio" maxlength="120" placeholder="নিজের সম্পর্কে ছোট করে লিখুন" aria-label="পরিচিতি" class="pin" style="min-height:64px">'+esc(pf.bio||"")+'</textarea><input type="text" id="wk" maxlength="80" class="pin" placeholder="কাজ (যেমন: শিক্ষক, অমুক মাদ্রাসা)" aria-label="কাজ" value="'+esc(u.work||"")+'"><input type="text" id="ed" maxlength="80" class="pin" placeholder="শিক্ষা (যেমন: অমুক বিশ্ববিদ্যালয়)" aria-label="শিক্ষা" value="'+esc(u.edu||"")+'"><div class="pbt"><button class="pri" data-pf="save">সেভ</button><button data-pf="cancel">বাতিল</button></div>':(pf.bio?'<p class="pbio">'+esc(pf.bio)+'</p>':'')+'<div class="pbt"><button class="pri pbw" data-tabgo="dash">📊 ড্যাশবোর্ড</button><button class="pbw" data-tabgo="create">➕ তৈরি করুন</button><button data-pf="bio" aria-label="সম্পাদনা">✏️</button></div><div class="pbt"><button data-pf="photo">ছবি বদলান</button><button data-pf="lock">'+(pf.lock?"🔓 ছবি খুলে দিন":"🔒 ছবি লক করুন")+'</button></div>';
  var frs=fr.length?'<div class="pfg">'+fr.slice(0,6).map(function(x){var im=avImg(nm(x),x);return'<button type="button" class="pft" data-f="chat" data-p="'+esc(x)+'"><span class="pfi" style="'+(im?"background:url(\''+esc(im)+'\') center/cover":"background:"+col(nm(x)))+'">'+(im?'':esc(Array.from(nm(x))[0]||"?"))+'</span><small>'+esc(nm(x))+'</small></button>'}).join("")+'</div>':'<p>'+no+'</p>';
@@ -1469,9 +1490,12 @@ var unsubs=[];
 function stopWatch(){unsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[]}
 function rr(){clearTimeout(rr.k);rr.k=setTimeout(function(){if(!typing()&&!cmpOpen)render()},60)}
 function startWatch(uid){var W=function(n){return function(x){fail(x,n)}},add=function(f){unsubs.push(f)};
- var cmU={};function syncCm(){var ids=S.posts.slice(0,40).map(function(p){return p.id});Object.keys(cmU).forEach(function(id){if(ids.indexOf(id)<0){try{cmU[id]()}catch(e){}delete cmU[id];delete S.cm[id]}});ids.forEach(function(id){if(cmU[id])return;cmU[id]=FB.watchPostComments(id,function(l){S.cm[id]=l.sort(function(a,b){return a.t-b.t});mergeCm();rr()},W("comments"))})}
+ var cmU={};function syncCm(){var ids=S.posts.slice(0,40).map(function(p){return p.id});if(LPD&&ids.indexOf(LPD.id)<0)ids.push(LPD.id);Object.keys(cmU).forEach(function(id){if(ids.indexOf(id)<0){try{cmU[id]()}catch(e){}delete cmU[id];delete S.cm[id]}});ids.forEach(function(id){if(cmU[id])return;cmU[id]=FB.watchPostComments(id,function(l){S.cm[id]=l.sort(function(a,b){return a.t-b.t});mergeCm();rr()},W("comments"))})}
  add(function(){Object.keys(cmU).forEach(function(k){try{cmU[k]()}catch(e){}});cmU={}});
- add(FB.watch(uid,function(l){S.posts=l;syncCm();mergeCm();loadPh(l);rr()},W("posts")));
+ var feed=function(){S.posts=withLink(FEED);syncCm();mergeCm();loadPh(S.posts);rr()};
+ add(FB.watch(uid,function(l){FEED=l;feed()},W("posts")));
+ if(LINK){tab="post";LPS=0;try{history.replaceState(history.state,"",location.pathname)}catch(e){}
+  add(FB.watchPost(LINK,function(p){LPD=p;LPS=p?1:2;feed()},function(){LPD=null;LPS=2;feed()}))}
  add(FB.watchUsers(function(m){S.users=m;var mu=m[S.uid];if(mu){S.pf=S.pf||{};if(typeof mu.bio==="string"){if(S.pf.bio!==mu.bio){S.pf.bio=mu.bio;save()}}else if(S.pf.bio)FB.setBio(S.pf.bio).catch(function(){})}rr()},W("users")));
  add(FB.watchFollows(uid,function(l){S.fw=l;rr()},W("follows")));
  add(FB.watchFollowers(uid,function(l){S.flr=l;rr()},function(){}));
@@ -1484,7 +1508,7 @@ function startWatch(uid){var W=function(n){return function(x){fail(x,n)}},add=fu
 function boot(){FB.onUser(function(u){try{if(u)localStorage.setItem("ruji_in","1");else localStorage.removeItem("ruji_in")}catch(e){}S.uid=u?u.uid:"";S.me=u?(u.displayName||window.__nn||""):"";S.phone=u&&u.phoneNumber||"";S.needPw=!!u&&(FB.needPw()||oa.mode==="reset");S.verified=!!u;S.pv=!!(u&&u.phoneNumber);S.level=S.level||1;
  if(u&&S.me)FB.ensureUser(S.me).catch(function(x){fail(x,"users")});
  if(u)loadPh([{uid:u.uid}]);if(u&&!unsubs.length)startWatch(u.uid);
- if(!u){stopWatch();var z=blank();Object.keys(z).forEach(function(k){S[k]=z[k]});PH={};PL={};tab="home";chat="";oa={mode:"login",step:1,phone:""};FB.reset()}
+ if(!u){if(unsubs.length)LINK="";LPD=null;FEED=[];stopWatch();var z=blank();Object.keys(z).forEach(function(k){S[k]=z[k]});PH={};PL={};tab="home";chat="";oa={mode:"login",step:1,phone:""};FB.reset()}
  ready=true;render()})}
 if(window.FB)boot();else addEventListener("fb-ready",boot);
 setTimeout(function(){if(!ready)document.getElementById("app").innerHTML='<div class="empty">লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ দেখে পাতাটি আবার খুলুন।</div>'},10000);
@@ -1525,6 +1549,7 @@ window.FB={
   var u1=onSnapshot(query(PC,where("priv","==","pub"),orderBy("t","desc"),limit(40)),function(s){A=s.docs.map(mp);emit()},err);
   var u2=onSnapshot(query(PC,where("uid","==",uid),orderBy("t","desc"),limit(100)),function(s){B=s.docs.map(mp);emit();s.docs.forEach(function(d){if(!d.data().priv&&!fx[d.id]){fx[d.id]=1;updateDoc(d.ref,{priv:"pub"}).catch(function(){})}})},err);
   return function(){u1();u2()}},
+ watchPost:function(id,cb,err){return onSnapshot(doc(db,"posts",id),function(s){if(!s.exists())return cb(null);var x=s.data();x.id=s.id;x.likes=x.likes||[];x.lc=x.comments||[];x.comments=x.lc;cb(x)},err)},
  watchPostComments:function(pid,cb,err){return onSnapshot(query(collection(db,"comments"),where("post","==",pid)),function(s){cb(s.docs.map(ld))},err)},
  add:function(o){try{if(window.CXF)Object.assign(o,window.CXF())}catch(x){}o.priv=o.priv||"pub";return addDoc(PC,o)},
  set:function(id,o){return updateDoc(doc(db,"posts",id),o)},
