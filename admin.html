@@ -33,7 +33,7 @@ button{background:#E11D48;color:#fff;border:0;cursor:pointer;margin-top:6px}
   <h2>নতুন অ্যাকাউন্ট খুলুন</h2>
   <form id="cf">
    <input id="cn" placeholder="নাম" required minlength="2">
-   <input id="ci" placeholder="ইমেইল অথবা মোবাইল (01XXXXXXXXX)" required autocomplete="off">
+   <input id="ci" placeholder="ইমেইল" required autocomplete="off">
    <input id="cp" type="text" placeholder="অস্থায়ী পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" required minlength="8" autocomplete="off">
    <button>অ্যাকাউন্ট তৈরি করুন</button>
   </form>
@@ -76,10 +76,8 @@ onAuthStateChanged(auth,async u=>{
 $("cf").onsubmit=async e=>{
  e.preventDefault();
  const name=$("cn").value.trim(),pw=$("cp").value;
- let id=$("ci").value.trim().toLowerCase();
- const ph=id.replace(/[\s\-()]/g,"").replace(/^\+?88/,"");
- if(/^01[3-9]\d{8}$/.test(ph))id="88"+ph+"@phone.ruji.app";
- else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)){say("সঠিক ইমেইল বা মোবাইল নম্বর দিন");return}
+ const id=$("ci").value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)||id.endsWith("@phone.ruji.app")){say("সঠিক ইমেইল দিন");return}
  const btn=e.submitter;btn.disabled=true;say("তৈরি হচ্ছে...");
  try{
   await setPersistence(mAuth,inMemoryPersistence);
