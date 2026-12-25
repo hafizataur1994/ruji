@@ -1113,10 +1113,10 @@ function viewSt(id){var L=stList(),c=L.filter(function(x){return x.id===id})[0];
  document.body.appendChild(o);show()}
 var P={like:'<path d="M7 11v9H4v-9z"/><path d="M7 11l4-8c1.6 0 2.6 1.1 2.3 2.7L12.8 9H19a2 2 0 0 1 2 2.4l-1.2 6A2 2 0 0 1 17.8 19H7"/>',cm:'<path d="M4 5h16v11H9l-5 4z"/>',sh:'<path d="M14 4l7 7-7 7v-4c-5 0-8 1-10 5 1-6 4-10 10-11z"/>',sv:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
 function ab(a,icon,count,on,label){return'<button data-a="'+a+'" class="ab'+(on?' on':'')+'" aria-label="'+label+'" aria-pressed="'+!!on+'">'+icon+count+'</button>'}
-var RX=[["like","👍","পছন্দ"],["love","❤️","ভালোবাসা"],["shoe","👞","ভালো জুতা"],["torn",'<span style="display:inline-block;transform:rotate(25deg);filter:grayscale(1) brightness(.75)">🥿</span>',"ছেঁড়া জুতা"],["slap","🖐️","থাপ্পড়"],["rose","🌹","গোলাপ"]];function rxIc(p,liked,dflt){var m=liked&&p.rx&&p.rx[S.uid];if(!m||m==="like")return dflt;var r=RX.filter(function(x){return x[0]===m})[0];return r?'<span style="font-size:20px;line-height:1">'+r[1]+'</span>':dflt}
-function rxCl(p){var c={},o=p.rx||{};p.likes.forEach(function(u){var t=o[u]||"like";c[t]=(c[t]||0)+1});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).slice(0,3);if(!ks.length)return'<button data-a="rxm" class="rxc" aria-label="রিঅ্যাকশন বাছুন"><span class="rxe">☺</span></button>';return'<button data-a="rxm" class="rxc" aria-label="রিঅ্যাকশন বাছুন">'+ks.map(function(k){var r=RX.filter(function(x){return x[0]===k})[0];return'<span class="rxb'+(k==="like"?' lk':'')+'">'+(r?r[1]:"👍")+'</span>'}).join("")+'</button>'}
-function actBar(p,liked){var n=function(x){return x?'<span>'+bn(x)+'</span>':''};return'<div class="act2">'+ab("like",rxIc(p,liked,ic(P.like,liked?"currentColor":"")),n(p.likes.length),liked,"পছন্দ")+ab("cm",ic(P.cm),n(p.comments.length),open[p.id],"মন্তব্য")+ab("sh",ic(P.sh),n(p.sh||0),false,"শেয়ার")+'<span style="flex:1"></span>'+rxCl(p)+'</div>'+rxLine(p)}
-function rxLine(p){var l=p.likes||[];if(!l.length)return'';var me=l.indexOf(S.uid)>-1,f=me?(LANG==="bn"?"আপনি":"You"):(esc(nm(l[0])||(LANG==="bn"?"একজন":"Someone"))),n=l.length;return'<div class="rxl">'+(n>1?(LANG==="bn"?f+' ও আরও '+bn(n-1)+' জন':f+' and '+bn(n-1)+' others'):(LANG==="bn"?f+' রিঅ্যাক্ট করেছেন':f+' reacted'))+'</div>'}
+var RX=[["like",'<svg viewBox="0 0 24 24" style="width:1em;height:1em;display:block;border-radius:50%;background:linear-gradient(160deg,#4FC3FF,#0A55D6);box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.25)"><ellipse cx="12" cy="5.5" rx="7" ry="3.6" fill="#fff" opacity=".22"/><path fill="#fff" d="M5 10.6h2.8V18H5zM9 10.9l3-5.4c1.9-.4 2.7 1.1 2.2 2.800l-.5 1.7h3.700c1.200 0 2 1 1.600 2.200l-1.4 4.500c-.3.900-1 1.400-1.900 1.400H9z"/></svg>',"পছন্দ"],["love",'<svg viewBox="0 0 24 24" style="width:1em;height:1em;display:block;border-radius:50%;background:linear-gradient(160deg,#FF7AA2,#E0103A);box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.25)"><ellipse cx="12" cy="5.5" rx="7" ry="3.6" fill="#fff" opacity=".22"/><path fill="#fff" d="M12 18.800C7.500 16 4.600 13.200 4.600 9.900c0-2.300 1.700-4 3.800-4 1.500 0 2.800.800 3.600 2.100.8-1.3 2.1-2.1 3.6-2.1 2.100 0 3.800 1.700 3.800 4 0 3.300-2.9 6.100-7.400 8.900z"/></svg>',"ভালোবাসা"],["shoe","👞","ভালো জুতা"],["torn",'<span style="display:inline-block;transform:rotate(25deg);filter:grayscale(1) brightness(.75)">🥿</span>',"ছেঁড়া জুতা"],["slap","🖐️","থাপ্পড়"],["rose","🌹","গোলাপ"]];function rxIc(p,liked,dflt){var m=liked&&p.rx&&p.rx[S.uid];if(!liked)return dflt;m=m||"like";var r=RX.filter(function(x){return x[0]===m})[0];return r?'<span style="font-size:20px;line-height:1">'+r[1]+'</span>':dflt}
+function rxCl(p){var c={},o=p.rx||{};p.likes.forEach(function(u){var t=o[u]||"like";c[t]=(c[t]||0)+1});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).slice(0,3);if(!ks.length)return'<button data-a="rxm" class="rxc" aria-label="রিঅ্যাকশন বাছুন"><span class="rxe">☺</span></button>';return'<button data-a="rxm" class="rxc" aria-label="রিঅ্যাকশন বাছুন">'+ks.map(function(k){var r=RX.filter(function(x){return x[0]===k})[0];return'<span class="rxb'+(k==="like"?' lk':'')+'">'+(r?r[1]:RX[0][1])+'</span>'}).join("")+'</button>'}
+function actBar(p,liked){var n=function(x){return x?'<span>'+bn(x)+'</span>':''};return'<div class="act2">'+ab("like",rxIc(p,liked,ic(P.like,liked?"currentColor":"")),n(p.likes.length),liked,"পছন্দ")+ab("cm",ic(P.cm),n(p.comments.length),open[p.id],"মন্তব্য")+ab("sh",ic(P.sh),n(p.sh||0),false,"শেয়ার")+ab("sv",ic(P.sv,(S.sv||{})[p.id]?"currentColor":""),"",!!(S.sv||{})[p.id],"সংরক্ষণ")+'<span style="flex:1"></span>'+rxCl(p)+'</div>'+rxLine(p)}
+function rxLine(p){var l=p.likes||[];if(!l.length)return'';var me=l.indexOf(S.uid)>-1,f=me?(LANG==="bn"?"আপনি":"You"):(esc(nm(l[0])||(LANG==="bn"?"একজন":"Someone"))),n=l.length;var fr=l.filter(function(u){return u!==S.uid&&frSt(u)==="friend"}).slice(0,3),fc=fr.length?'<div class="frl">'+fr.map(function(u){return av(nm(u),u)}).join('')+'</div>':'';if(fr.length&&!me){f=esc(nm(fr[0]))}return fc+'<div class="rxl">'+(n>1?(LANG==="bn"?f+' ও আরও '+bn(n-1)+' জন':f+' and '+bn(n-1)+' others'):(LANG==="bn"?f+' রিঅ্যাক্ট করেছেন':f+' reacted'))+'</div>'}
 function cmBox(p){return'<div class="cm rlc">'+cmList(p)+''+cmIn()+'</div>'}
 function rlStrip(){var rs=S.posts.filter(function(p){return p.kind==="reel"&&!hid[p.id]&&!isBl(p.uid)&&vurl(p)}).sort(function(a,b){return b.t-a.t}).slice(0,12);if(!rs.length)return"";return'<section class="box rls" aria-label="Reels"><div class="rlh2">'+ic('<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>')+'<span>রিলস</span><button type="button" class="rla" data-a="rlopen">সব দেখুন</button></div><div class="rlr">'+rs.map(function(p){var vu=vurl(p),lite=S.saver&&!rv[p.id];return'<button type="button" class="rlc2" data-a="rlopen" data-id="'+p.id+'">'+(lite?'<span class="rlb"></span>':'<video muted playsinline preload="metadata" src="'+esc(vu)+'#t=0.1"></video>')+'<span class="rlp">▶ '+bn(p.likes.length)+'</span><span class="rlg"><b>'+esc(p.author)+'</b></span></button>'}).join("")+'</div></section>'}
 document.getElementById("app").addEventListener("click",function(e){var b=e.target.closest('[data-a="rlopen"]');if(!b)return;e.stopPropagation();var id=b.dataset.id;lastTab=tab;tab="reel";chat="";render();setTimeout(function(){var a=id&&document.querySelector('article.rl[data-id="'+id+'"]');if(a)a.scrollIntoView();else scrollTo(0,0)},0)},true);
@@ -1597,5 +1597,31 @@ window.FB={
 };
 dispatchEvent(new Event("fb-ready"));
 </script>
+<style>
+:root{--bg:#fff!important;--card:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000!important;--card:#000!important;--line:#262626!important}}
+:root[data-theme="dark"]{--bg:#000!important;--card:#000!important;--line:#262626!important}
+.post{border-bottom:6px solid var(--line)!important}
+header,nav{transition:transform .25s}
+body.barhide header{transform:translateY(-110%)}
+body.barhide nav{transform:translateY(110%)}
+.rxb,.rxb.lk{background:none!important;text-shadow:none!important;width:22px!important;height:22px!important;font-size:19px!important}
+.act2 .ab[data-a=like].on{color:#1877F2!important}
+.frl{display:flex;padding:2px 12px 4px}
+.frl .av{width:28px!important;height:28px!important;font-size:13px!important;border-radius:50%;border:2px solid var(--card);margin-left:-8px;flex:none}
+.frl .av:first-child{margin-left:0}
+</style>
+<script>
+(function(){var last=0;addEventListener("scroll",function(){var y=Math.max(0,window.scrollY),d=y-last;if(y<60||d<-6)document.body.classList.remove("barhide");else if(d>6)document.body.classList.add("barhide");if(Math.abs(d)>6)last=y},{passive:true});
+function tc(){var c=getComputedStyle(document.documentElement).getPropertyValue("--card").trim(),m=document.querySelector('meta[name="theme-color"]');if(m&&c)m.content=c}
+new MutationObserver(tc).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",tc);tc()})();
+</script>
+<style>
+.rxb,.rxb.lk{width:26px!important;height:26px!important;font-size:23px!important}
+.act2 .ab[data-a=like] svg[style]{font-size:26px}
+@keyframes rxpop{0%{transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.35) rotate(8deg)}100%{transform:none}}
+.act2 .ab[data-a=like]:active>*,[data-rx]:active>*{animation:rxpop .45s ease}
+[data-rx] svg{transition:transform .15s}[data-rx]:hover svg{transform:scale(1.25) translateY(-4px)}
+</style>
 </body>
 </html>
